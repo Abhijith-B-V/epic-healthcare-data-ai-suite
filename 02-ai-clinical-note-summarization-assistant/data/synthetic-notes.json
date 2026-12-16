@@ -1,0 +1,33 @@
+{
+  "notes": [
+    {
+      "id": "note-1",
+      "text": "Patient with type 2 diabetes reports improved fasting glucose after metformin adjustment. Blood pressure was elevated at 148/92. Patient denies chest pain. Plan: continue metformin, home blood pressure monitoring, repeat HbA1c in three months, and diabetes education."
+    },
+    {
+      "id": "note-2",
+      "text": "Patient presents with cough and fever for three days. Chest examination suggests pneumonia. Oxygen saturation is 94 percent on room air. Plan: chest imaging, antibiotics per guideline, and follow-up in 48 hours if fever persists."
+    },
+    {
+      "id": "note-3",
+      "text": "Follow-up for hypertension. Home readings average 132/84. Patient reports good adherence to lisinopril and no cough. Plan: continue current therapy, low-salt diet, exercise, and repeat basic metabolic panel."
+    }
+  ],
+  "guidelines": [
+    {
+      "id": "guide-diabetes",
+      "title": "Synthetic diabetes follow-up guideline",
+      "text": "For type 2 diabetes, monitor HbA1c, fasting glucose, blood pressure, medication adherence, and provide diabetes education."
+    },
+    {
+      "id": "guide-pneumonia",
+      "title": "Synthetic pneumonia guideline",
+      "text": "For suspected pneumonia with cough, fever, and low oxygen saturation, obtain chest imaging and consider antibiotics with close follow-up."
+    },
+    {
+      "id": "guide-hypertension",
+      "title": "Synthetic hypertension guideline",
+      "text": "For hypertension, review home blood pressure readings, medication adherence, diet, exercise, and kidney labs."
+    }
+  ]
+}

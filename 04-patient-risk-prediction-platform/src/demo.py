@@ -1,0 +1,10 @@
+import json,pathlib,sys; sys.path.insert(0,str(pathlib.Path(__file__).parent))
+from model import run_pipeline
+out=pathlib.Path(__file__).parents[1]/"outputs"; out.mkdir(exist_ok=True)
+r=run_pipeline(); frame=r.pop("test_frame")
+frame.to_csv(out/"dashboard.csv",index=False)
+(out/"metrics.json").write_text(json.dumps(r,indent=2))
+bands=frame.assign(risk_band=lambda d: __import__("pandas").cut(d.risk_score,[0,.25,.5,.75,1],labels=["low","moderate","high","very-high"],include_lowest=True)).groupby("risk_band",observed=True).agg(patients=("risk_score","size"),avg_risk=("risk_score","mean"),readmission_rate=("readmitted_30d","mean")).reset_index()
+rows="".join(f"<tr><td>{x.risk_band}</td><td>{int(x.patients)}</td><td>{x.avg_risk:.3f}</td><td>{x.readmission_rate:.1%}</td></tr>" for x in bands.itertuples())
+(out/"dashboard.html").write_text(f"<!doctype html><title>Patient Risk Dashboard (Synthetic)</title><h1>Patient Risk Dashboard — Synthetic Data</h1><p>AUC {r['metrics']['auc']} · Precision {r['metrics']['precision']} · Recall {r['metrics']['recall']}</p><table border=1 cellspacing=0 cellpadding=6><tr><th>Risk band</th><th>Patients</th><th>Avg risk</th><th>Readmission rate</th></tr>{rows}</table><p>Import dashboard.csv into Power BI for KPI reporting.</p>")
+print(json.dumps(r,indent=2)); print("Wrote outputs/dashboard.csv, outputs/dashboard.html, outputs/metrics.json")

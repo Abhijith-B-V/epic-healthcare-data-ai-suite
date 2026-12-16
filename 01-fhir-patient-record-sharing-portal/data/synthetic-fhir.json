@@ -1,0 +1,102 @@
+{
+  "patients": [
+    {
+      "resourceType": "Patient",
+      "id": "p1",
+      "name": [
+        {
+          "family": "Synthetic",
+          "given": [
+            "Ava"
+          ]
+        }
+      ],
+      "birthDate": "1988-04-12",
+      "gender": "female",
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "555-010-1001"
+        }
+      ]
+    },
+    {
+      "resourceType": "Patient",
+      "id": "p1-dup",
+      "name": [
+        {
+          "family": "Synthetic",
+          "given": [
+            "Ava"
+          ]
+        }
+      ],
+      "birthDate": "1988-04-12",
+      "gender": "female",
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "5550101001"
+        }
+      ]
+    },
+    {
+      "resourceType": "Patient",
+      "id": "p2",
+      "name": [
+        {
+          "family": "Example",
+          "given": [
+            "Ben"
+          ]
+        }
+      ],
+      "birthDate": "1975-09-03",
+      "gender": "male",
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "555-010-2002"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resourceType": "Observation",
+      "id": "o1",
+      "status": "final",
+      "code": {
+        "text": "Blood pressure"
+      },
+      "subject": {
+        "reference": "Patient/p1"
+      },
+      "valueString": "120/80 mmHg (synthetic)"
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "id": "m1",
+      "status": "active",
+      "intent": "order",
+      "medicationCodeableConcept": {
+        "text": "Metformin (synthetic example)"
+      },
+      "subject": {
+        "reference": "Patient/p1"
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "o2",
+      "status": "final",
+      "code": {
+        "text": "Heart rate"
+      },
+      "subject": {
+        "reference": "Patient/p2"
+      },
+      "valueString": "72 bpm (synthetic)"
+    }
+  ]
+}

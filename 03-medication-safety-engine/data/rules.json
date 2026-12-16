@@ -1,0 +1,62 @@
+{
+  "interactions": [
+    [
+      "warfarin",
+      "aspirin"
+    ],
+    [
+      "warfarin",
+      "ibuprofen"
+    ],
+    [
+      "lisinopril",
+      "potassium"
+    ],
+    [
+      "metformin",
+      "contrast dye"
+    ],
+    [
+      "simvastatin",
+      "clarithromycin"
+    ]
+  ],
+  "allergy_groups": {
+    "penicillin": [
+      "penicillin",
+      "amoxicillin",
+      "ampicillin"
+    ],
+    "sulfa": [
+      "sulfamethoxazole",
+      "sulfasalazine"
+    ],
+    "nsaid": [
+      "ibuprofen",
+      "naproxen",
+      "aspirin"
+    ]
+  },
+  "therapy_classes": {
+    "ace_inhibitor": [
+      "lisinopril",
+      "enalapril",
+      "ramipril"
+    ],
+    "statin": [
+      "simvastatin",
+      "atorvastatin",
+      "rosuvastatin"
+    ],
+    "nsaid": [
+      "ibuprofen",
+      "naproxen"
+    ]
+  },
+  "max_daily_mg": {
+    "metformin": 2550,
+    "ibuprofen": 3200,
+    "acetaminophen": 4000,
+    "lisinopril": 40
+  }
+}

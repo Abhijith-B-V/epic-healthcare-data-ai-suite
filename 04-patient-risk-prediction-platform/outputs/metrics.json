@@ -1,0 +1,69 @@
+{
+  "quality": {
+    "rows": 2400,
+    "missing_by_column": {
+      "age": 0,
+      "bmi": 72,
+      "prior_admissions": 0,
+      "comorbidity_count": 0,
+      "medication_count": 0,
+      "length_of_stay_days": 0,
+      "missed_appointments": 0,
+      "systolic_bp": 48,
+      "lab_abnormality_score": 96
+    },
+    "duplicate_rows": 0
+  },
+  "train_rows": 1920,
+  "metrics": {
+    "auc": 0.7603,
+    "precision": 0.6508,
+    "recall": 0.4713,
+    "accuracy": 0.7167,
+    "f1": 0.5467,
+    "tp": 82,
+    "fp": 44,
+    "tn": 262,
+    "fn": 92,
+    "test_rows": 480,
+    "positive_rate_test": 0.3625
+  },
+  "coefficients": [
+    {
+      "feature": "age",
+      "coefficient": 0.5374
+    },
+    {
+      "feature": "prior_admissions",
+      "coefficient": 0.5082
+    },
+    {
+      "feature": "comorbidity_count",
+      "coefficient": 0.4318
+    },
+    {
+      "feature": "lab_abnormality_score",
+      "coefficient": 0.3694
+    },
+    {
+      "feature": "bmi",
+      "coefficient": 0.2728
+    },
+    {
+      "feature": "length_of_stay_days",
+      "coefficient": 0.2201
+    },
+    {
+      "feature": "systolic_bp",
+      "coefficient": 0.1902
+    },
+    {
+      "feature": "medication_count",
+      "coefficient": 0.1792
+    },
+    {
+      "feature": "missed_appointments",
+      "coefficient": 0.1786
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import {validateResource,matchScore,reconcilePatients,canAccess,shareRecord,AuditLog} from "../src/fhir.mjs";
+const data=JSON.parse(fs.readFileSync(new URL("../data/synthetic-fhir.json",import.meta.url)));
+test("validates FHIR Patient",()=>assert.equal(validateResource(data.patients[0]).valid,true));
+test("rejects invalid resource",()=>assert.equal(validateResource({resourceType:"Patient",id:"x"}).valid,false));
+test("matches duplicate patient",()=>assert.ok(matchScore(data.patients[0],data.patients[1]).score>=0.85));
+test("does not match different patient",()=>assert.ok(matchScore(data.patients[0],data.patients[2]).score<0.85));
+test("reconcile finds one duplicate pair",()=>assert.equal(reconcilePatients(data.patients).length,1));
+test("role permissions",()=>{assert.equal(canAccess("clinician","share"),true);assert.equal(canAccess("auditor","share"),false);});
+test("share requires consent and audits",()=>{const a=new AuditLog();assert.throws(()=>shareRecord({patient:data.patients[0],resources:data.resources,requesterRole:"clinician",purpose:"treatment",consent:false,audit:a}));const b=shareRecord({patient:data.patients[0],resources:data.resources,requesterRole:"clinician",purpose:"treatment",consent:true,audit:a});assert.equal(b.entry.length,3);assert.equal(a.entries.at(-1).action,"share");});
