@@ -49,4 +49,4 @@ Individual demos/tests are listed in each project README. Requirements: Python 3
 - **ML analytics:** synthetic data generation, missing-data handling, stratified split, AUC vs precision/recall trade-offs, coefficient interpretation, and dashboard-ready outputs.
 - **Trade-offs:** lightweight reproducible stacks over fragile dependencies; clear separation between tested logic and code-present C#/TypeScript counterparts.
 
-See `METRICS.md` for verified results and `RESUME_BULLETS.md` for truthful resume wording.
+See `METRICS.md` for the test results and metrics.
